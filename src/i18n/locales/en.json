@@ -1,0 +1,148 @@
+{
+  "common": {
+    "welcome": "Welcome",
+    "goodMorning": "Good Morning!",
+    "goodAfternoon": "Good Afternoon!",
+    "goodEvening": "Good Evening!",
+    "search": "Search services...",
+    "seeAll": "See All",
+    "getDirections": "Get Directions",
+    "open": "Open",
+    "closed": "Closed",
+    "noResults": "No results found",
+    "loading": "Loading...",
+    "error": "Error",
+    "tryAgain": "Try Again",
+    "done": "Done"
+  },
+  "home": {
+    "title": "Book your perfect style today",
+    "serviceCategories": "Service Categories",
+    "featuredServices": "Featured Services",
+    "nearbyBranches": "Nearby Branches",
+    "noServices": "No services available",
+    "noBranches": "No branches found",
+    "noCategories": "No categories found"
+  },
+  "categories": {
+    "haircut": "Haircut",
+    "beard": "Beard",
+    "styling": "Styling",
+    "coloring": "Coloring",
+    "shave": "Shave",
+    "facial": "Facial",
+    "massage": "Massage",
+    "kidsCut": "Kids Cut"
+  },
+  "services": {
+    "addToCart": "Add to Cart",
+    "book": "Book",
+    "duration": "{{minutes}} min",
+    "unavailable": "Unavailable",
+    "reviews": "{{count}} reviews",
+    "review": "{{count}} review",
+    "names": {
+      "classicHaircut": "Classic Haircut",
+      "beardTrim": "Beard Trim",
+      "hairStyling": "Hair Styling",
+      "premiumHaircut": "Premium Haircut",
+      "fadeCut": "Fade Cut",
+      "beardStyling": "Beard Styling",
+      "hotTowelShave": "Hot Towel Shave",
+      "hairColoring": "Hair Coloring",
+      "kidsHaircut": "Kids Haircut",
+      "fullService": "Full Service Package"
+    },
+    "descriptions": {
+      "classicHaircut": "Professional haircut with modern styling techniques",
+      "beardTrim": "Precision beard trimming and shaping",
+      "hairStyling": "Expert hair styling and finishing",
+      "premiumHaircut": "Premium haircut with premium products and expert care",
+      "fadeCut": "Professional fade cut with precise blending",
+      "beardStyling": "Beard styling and grooming with premium products",
+      "hotTowelShave": "Traditional hot towel shave with straight razor",
+      "hairColoring": "Professional hair coloring and highlights",
+      "kidsHaircut": "Specialized haircut for children with gentle approach",
+      "fullService": "Complete grooming package including haircut, beard trim, and styling"
+    }
+  },
+  "branches": {
+    "distance": "{{distance}} km",
+    "serviceTime": "{{time}}",
+    "viewLocation": "View location",
+    "addressNotAvailable": "Address not available",
+    "averageServiceTime": "{{time}}",
+    "noBranchesFound": "No branches found nearby",
+    "names": {
+      "eliteBarbers": "Elite Barbers",
+      "classicCuts": "Classic Cuts Barbershop",
+      "modernGentleman": "Modern Gentleman",
+      "premiumStyle": "Premium Style Barbers",
+      "urbanBarbers": "Urban Barbers"
+    },
+    "taglines": {
+      "eliteBarbers": "Premium barber services with experienced stylists",
+      "classicCuts": "Traditional cuts with modern style",
+      "modernGentleman": "Where style meets sophistication",
+      "premiumStyle": "Your perfect look, our commitment",
+      "urbanBarbers": "Fresh cuts for the modern man"
+    }
+  },
+  "search": {
+    "placeholder": "Search services, barbershops...",
+    "noResults": "No results found",
+    "tryDifferent": "Try a different search term"
+  },
+  "tabs": {
+    "home": "Home",
+    "search": "Search",
+    "cart": "Cart",
+    "orders": "Appointments",
+    "profile": "Profile",
+    "booking": "Booking"
+  },
+  "booking": {
+    "title": "Book Appointment",
+    "subtitle": "Fill in your details to book an appointment",
+    "selectedServices": "Selected Services",
+    "name": "Name",
+    "namePlaceholder": "Enter your full name",
+    "phone": "Phone Number",
+    "phonePlaceholder": "Enter your phone number",
+    "date": "Date",
+    "datePlaceholder": "YYYY-MM-DD (e.g., 2024-12-25)",
+    "dateFormat": "Format: YYYY-MM-DD",
+    "time": "Time",
+    "timePlaceholder": "HH:MM (e.g., 14:30)",
+    "timeFormat": "Format: HH:MM (24-hour format)",
+    "bookButton": "Book Appointment",
+    "booking": "Booking...",
+    "errors": {
+      "nameRequired": "Please enter your name",
+      "phoneRequired": "Please enter your phone number",
+      "dateRequired": "Please select a date",
+      "timeRequired": "Please select a time",
+      "dateFormat": "Please enter date in YYYY-MM-DD format",
+      "timeFormat": "Please enter time in HH:MM format (24-hour)",
+      "serviceRequired": "Please select a service to book"
+    },
+    "success": {
+      "title": "Success",
+      "message": "Appointment booked successfully!"
+    },
+    "error": {
+      "title": "Error",
+      "message": "Failed to book appointment. Please try again."
+    },
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled",
+      "completed": "Completed"
+    },
+    "orderId": "Booking",
+    "noBookings": "No Bookings Yet",
+    "noBookingsDescription": "You haven't made any bookings yet. Book your first appointment to see it here."
+  }
+}
+

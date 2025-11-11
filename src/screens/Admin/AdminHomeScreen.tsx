@@ -19,6 +19,13 @@ const AdminHomeScreen: React.FC<AdminHomeScreenProps> = ({ navigation }) => {
   const router = useRouter();
   const adminActions = [
     {
+      title: 'Manage Bookings',
+      description: 'View and respond to booking requests',
+      icon: 'calendar',
+      color: COLORS.secondary,
+      route: '/admin-bookings',
+    },
+    {
       title: 'Add Category',
       description: 'Create a new food category',
       icon: 'list-circle',
@@ -81,7 +88,7 @@ const AdminHomeScreen: React.FC<AdminHomeScreenProps> = ({ navigation }) => {
           <View style={styles.welcomeCard}>
             <Text style={styles.welcomeTitle}>Welcome, Admin!</Text>
             <Text style={styles.welcomeSubtitle}>
-              Manage your food categories and items from here
+              Manage bookings, categories, and items from here
             </Text>
           </View>
 

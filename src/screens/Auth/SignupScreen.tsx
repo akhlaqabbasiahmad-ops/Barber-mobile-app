@@ -25,6 +25,7 @@ interface SignupForm {
   phone: string;
   password: string;
   confirmPassword: string;
+  avatar?: string;
 }
 
 const SignupScreen = () => {
@@ -46,7 +47,8 @@ const SignupScreen = () => {
         name: data.fullName,
         email: data.email,
         password: data.password,
-        phone: data.phone
+        phone: data.phone,
+        avatar: data.avatar || ''
       };
       
       await dispatch(registerUser(userData)).unwrap();
@@ -77,7 +79,7 @@ const SignupScreen = () => {
             <View style={styles.headerContent}>
               <Ionicons name="person-add" size={48} color={COLORS.primary} />
               <Text style={styles.headerTitle}>Create Account</Text>
-              <Text style={styles.headerSubtitle}>Join us and enjoy delicious homemade food</Text>
+              <Text style={styles.headerSubtitle}>Join us and book your perfect style</Text>
             </View>
           </View>
 
@@ -176,6 +178,30 @@ const SignupScreen = () => {
                 )}
               />
               {errors.phone && <Text style={styles.errorText}>{errors.phone.message}</Text>}
+            </View>
+
+            {/* Avatar URL Input */}
+            <View style={styles.inputContainer}>
+              <Text style={styles.inputLabel}>Avatar URL (Optional)</Text>
+              <Controller
+                control={control}
+                name="avatar"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <View style={styles.inputWrapper}>
+                    <Ionicons name="image-outline" size={20} color={COLORS.gray[500]} style={styles.inputIcon} />
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Enter avatar image URL"
+                      placeholderTextColor={COLORS.gray[400]}
+                      keyboardType="url"
+                      autoCapitalize="none"
+                      onBlur={onBlur}
+                      onChangeText={onChange}
+                      value={value}
+                    />
+                  </View>
+                )}
+              />
             </View>
 
             {/* Password Input */}

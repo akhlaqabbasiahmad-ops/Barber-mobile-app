@@ -64,20 +64,20 @@ const LoginScreen = () => {
             end={{ x: 1, y: 1 }}
           >
             <View style={styles.logoContainer}>
-              <Ionicons name="restaurant" size={48} color={COLORS.white} />
-              <Text style={styles.logoText}>HomeMade</Text>
-              <Text style={styles.taglineText}>Delicious food delivered</Text>
+              <Ionicons name="cut" size={48} color={COLORS.white} />
+              <Text style={styles.logoText}>Burber Shop</Text>
+              <Text style={styles.taglineText}>Style • Precision • Excellence</Text>
             </View>
           </LinearGradient>
 
           {/* Login Form */}
           <View style={styles.formContainer}>
             <Text style={styles.welcomeText}>Welcome Back!</Text>
-            <Text style={styles.subtitleText}>Sign in to continue ordering</Text>
+            <Text style={styles.subtitleText}>Sign in to book your appointment</Text>
 
             {/* Email Input */}
             <View style={styles.inputContainer}>
-              <Text style={styles.inputLabel}>Email Address</Text>
+              <Text style={styles.inputLabel}>Email Address *</Text>
               <Controller
                 control={control}
                 name="email"
@@ -110,7 +110,7 @@ const LoginScreen = () => {
 
             {/* Password Input */}
             <View style={styles.inputContainer}>
-              <Text style={styles.inputLabel}>Password</Text>
+              <Text style={styles.inputLabel}>Password *</Text>
               <Controller
                 control={control}
                 name="password"

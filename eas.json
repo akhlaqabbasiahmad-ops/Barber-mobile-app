@@ -19,7 +19,7 @@
     },
     "production": {
       "android": {
-        "buildType": "apk"
+        "buildType": "app-bundle"
       },
       "env": {
         "EAS_SKIP_AUTO_FINGERPRINT": "1"

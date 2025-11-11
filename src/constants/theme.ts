@@ -1,44 +1,44 @@
-// Colors - Modern Food App Palette
+// Colors - Modern Barber Shop Palette
 export const COLORS = {
-  // Primary colors - Vibrant Food Orange/Red
-  primary: '#FF6B4A',
-  primaryLight: '#FF9068',
-  primaryDark: '#E54A2E',
-  primarySoft: '#FFF4F2',
+  // Primary colors - Classic Barber Shop Black/Gold
+  primary: '#1A1A1A', // Deep black
+  primaryLight: '#2D2D2D',
+  primaryDark: '#0A0A0A',
+  primarySoft: '#F5F5F5',
   
-  // Secondary colors - Fresh Green
-  secondary: '#22C55E',
-  secondaryLight: '#4ADE80',
-  secondaryDark: '#16A34A',
-  secondarySoft: '#F0FDF4',
+  // Secondary colors - Gold/Amber accents
+  secondary: '#D4AF37', // Classic gold
+  secondaryLight: '#E5C563',
+  secondaryDark: '#B8941F',
+  secondarySoft: '#FFF8E7',
   
-  // Accent colors - Golden Yellow
-  accent: '#FBBF24',
-  accentLight: '#FDE047',
-  accentDark: '#F59E0B',
-  accentSoft: '#FFFBEB',
+  // Accent colors - Rich burgundy/red
+  accent: '#8B1A1A', // Barber pole red
+  accentLight: '#A52A2A',
+  accentDark: '#6B1515',
+  accentSoft: '#FFE5E5',
   
-  // Tertiary colors - Deep Purple
-  tertiary: '#8B5CF6',
-  tertiaryLight: '#A78BFA',
-  tertiaryDark: '#7C3AED',
-  tertiarySoft: '#F5F3FF',
+  // Tertiary colors - Steel blue
+  tertiary: '#4A5568',
+  tertiaryLight: '#718096',
+  tertiaryDark: '#2D3748',
+  tertiarySoft: '#F7FAFC',
   
   // Neutral colors - Modern grays
   white: '#FFFFFF',
-  black: '#0F172A',
+  black: '#0A0A0A',
   gray: {
-    25: '#FCFCFD',
-    50: '#F8FAFC',
-    100: '#F1F5F9',
-    200: '#E2E8F0',
-    300: '#CBD5E1',
-    400: '#94A3B8',
-    500: '#64748B',
-    600: '#475569',
-    700: '#334155',
-    800: '#1E293B',
-    900: '#0F172A',
+    25: '#FCFCFC',
+    50: '#FAFAFA',
+    100: '#F5F5F5',
+    200: '#E5E5E5',
+    300: '#D4D4D4',
+    400: '#A3A3A3',
+    500: '#737373',
+    600: '#525252',
+    700: '#404040',
+    800: '#262626',
+    900: '#171717',
   },
   
   // Status colors - Modern variants
@@ -46,8 +46,8 @@ export const COLORS = {
   successLight: '#34D399',
   successSoft: '#ECFDF5',
   
-  error: '#EF4444',
-  errorLight: '#F87171',
+  error: '#DC2626',
+  errorLight: '#EF4444',
   errorSoft: '#FEF2F2',
   
   warning: '#F59E0B',
@@ -60,73 +60,74 @@ export const COLORS = {
   
   // Background colors - Clean and modern
   background: '#FFFFFF',
-  backgroundSecondary: '#F8FAFC',
+  backgroundSecondary: '#FAFAFA',
   surface: '#FFFFFF',
-  surfaceSecondary: '#F1F5F9',
+  surfaceSecondary: '#F5F5F5',
   card: '#FFFFFF',
   
   // Text colors - Better contrast
   text: {
-    primary: '#0F172A',
-    secondary: '#475569',
-    tertiary: '#64748B',
-    disabled: '#94A3B8',
-    hint: '#CBD5E1',
+    primary: '#0A0A0A',
+    secondary: '#525252',
+    tertiary: '#737373',
+    disabled: '#A3A3A3',
+    hint: '#D4D4D4',
     inverse: '#FFFFFF',
   },
   
   // Border colors
-  border: '#E2E8F0',
-  borderLight: '#F1F5F9',
-  divider: '#CBD5E1',
+  border: '#E5E5E5',
+  borderLight: '#F5F5F5',
+  divider: '#D4D4D4',
   
   // Shadow colors
-  shadow: 'rgba(15, 23, 42, 0.1)',
-  shadowLight: 'rgba(15, 23, 42, 0.05)',
-  shadowMedium: 'rgba(15, 23, 42, 0.15)',
-  shadowDark: 'rgba(15, 23, 42, 0.25)',
+  shadow: 'rgba(10, 10, 10, 0.1)',
+  shadowLight: 'rgba(10, 10, 10, 0.05)',
+  shadowMedium: 'rgba(10, 10, 10, 0.15)',
+  shadowDark: 'rgba(10, 10, 10, 0.25)',
   
   // Overlay colors
-  overlay: 'rgba(15, 23, 42, 0.6)',
-  overlayLight: 'rgba(15, 23, 42, 0.4)',
-  overlayDark: 'rgba(15, 23, 42, 0.8)',
+  overlay: 'rgba(10, 10, 10, 0.6)',
+  overlayLight: 'rgba(10, 10, 10, 0.4)',
+  overlayDark: 'rgba(10, 10, 10, 0.8)',
   
-  // Rating colors
-  rating: '#FBBF24',
-  ratingStar: '#F59E0B',
+  // Rating colors - Gold
+  rating: '#D4AF37',
+  ratingStar: '#B8941F',
   
-  // Delivery status colors
-  preparing: '#F59E0B',
-  onTheWay: '#3B82F6',
-  delivered: '#10B981',
-  cancelled: '#EF4444',
+  // Appointment status colors
+  pending: '#F59E0B',
+  confirmed: '#3B82F6',
+  inProgress: '#8B5CF6',
+  completed: '#10B981',
+  cancelled: '#DC2626',
   
-  // Gradient colors
+  // Gradient colors - Barber shop themed
   gradient: {
-    primary: ['#FF6B4A', '#E54A2E'],
-    secondary: ['#22C55E', '#16A34A'],
-    accent: ['#FBBF24', '#F59E0B'],
-    warm: ['#FF6B4A', '#FBBF24'],
-    cool: ['#3B82F6', '#8B5CF6'],
-    fresh: ['#22C55E', '#10B981'],
+    primary: ['#1A1A1A', '#0A0A0A'],
+    secondary: ['#D4AF37', '#B8941F'],
+    accent: ['#8B1A1A', '#6B1515'],
+    classic: ['#1A1A1A', '#D4AF37'], // Black to gold
+    elegant: ['#2D2D2D', '#1A1A1A'],
+    warm: ['#D4AF37', '#8B1A1A'],
   },
   
-  // Food category colors
+  // Service category colors - Barber shop services
   categories: {
-    pizza: '#FF6B4A',
-    burger: '#F59E0B',
-    sushi: '#22C55E',
-    dessert: '#8B5CF6',
-    drinks: '#3B82F6',
-    salad: '#10B981',
-    indian: '#EF4444',
-    chinese: '#F59E0B',
+    haircut: '#1A1A1A',
+    beard: '#4A5568',
+    styling: '#D4AF37',
+    shave: '#8B1A1A',
+    coloring: '#DC2626',
+    facial: '#10B981',
+    treatment: '#3B82F6',
+    package: '#8B5CF6',
   },
 };
 
 // Typography
 export const FONTS = {
-  // Font families
+  // Font families - Bold and strong for barber shop
   regular: 'System',
   medium: 'System',
   bold: 'System',
@@ -357,31 +358,31 @@ export const SCREEN = {
 
 // API endpoints
 export const API_ENDPOINTS = {
-  BASE_URL: 'https://api.homemadefood.com/v1',
+  BASE_URL: 'http://localhost:3000/api/v1',
   AUTH: {
     LOGIN: '/auth/login',
     SIGNUP: '/auth/signup',
     FORGOT_PASSWORD: '/auth/forgot-password',
     REFRESH_TOKEN: '/auth/refresh-token',
   },
-  RESTAURANTS: {
-    GET_ALL: '/restaurants',
-    GET_BY_ID: '/restaurants/:id',
-    GET_NEARBY: '/restaurants/nearby',
-    SEARCH: '/restaurants/search',
+  BARBERSHOPS: {
+    GET_ALL: '/barbershops',
+    GET_BY_ID: '/barbershops/:id',
+    GET_NEARBY: '/barbershops/nearby',
+    SEARCH: '/barbershops/search',
   },
-  FOOD: {
-    GET_BY_RESTAURANT: '/restaurants/:restaurantId/foods',
-    GET_BY_ID: '/foods/:id',
-    SEARCH: '/foods/search',
-    GET_CATEGORIES: '/foods/categories',
+  SERVICES: {
+    GET_BY_BARBERSHOP: '/barbershops/:barbershopId/services',
+    GET_BY_ID: '/services/:id',
+    SEARCH: '/services/search',
+    GET_CATEGORIES: '/services/categories',
   },
-  ORDERS: {
-    CREATE: '/orders',
-    GET_ALL: '/orders',
-    GET_BY_ID: '/orders/:id',
-    UPDATE_STATUS: '/orders/:id/status',
-    TRACK: '/orders/:id/track',
+  APPOINTMENTS: {
+    CREATE: '/appointments',
+    GET_ALL: '/appointments',
+    GET_BY_ID: '/appointments/:id',
+    UPDATE_STATUS: '/appointments/:id/status',
+    TRACK: '/appointments/:id/track',
   },
   USER: {
     GET_PROFILE: '/user/profile',

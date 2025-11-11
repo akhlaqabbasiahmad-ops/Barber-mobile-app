@@ -1,10 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, FONTS } from '../../src/constants/theme';
 
 export default function TabLayout() {
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  
   return (
     <Tabs
+      initialRouteName="index"
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarIcon: ({ focused, color, size }) => {
@@ -12,14 +18,10 @@ export default function TabLayout() {
 
           if (route.name === 'index') {
             iconName = focused ? 'home' : 'home-outline';
-          } else if (route.name === 'search') {
-            iconName = focused ? 'search' : 'search-outline';
-          } else if (route.name === 'cart') {
-            iconName = focused ? 'bag' : 'bag-outline';
+          } else if (route.name === 'booking') {
+            iconName = focused ? 'calendar' : 'calendar-outline';
           } else if (route.name === 'orders') {
             iconName = focused ? 'receipt' : 'receipt-outline';
-          } else if (route.name === 'profile') {
-            iconName = focused ? 'person' : 'person-outline';
           } else {
             iconName = 'help-outline';
           }
@@ -29,8 +31,8 @@ export default function TabLayout() {
         tabBarActiveTintColor: COLORS.primary,
         tabBarInactiveTintColor: COLORS.gray[500],
         tabBarStyle: {
-          height: 60,
-          paddingBottom: 8,
+          height: 60 + Math.max(insets.bottom - 8, 0),
+          paddingBottom: Math.max(insets.bottom, 8),
           paddingTop: 8,
           backgroundColor: COLORS.white,
           borderTopWidth: 1,
@@ -45,31 +47,19 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: t('tabs.home'),
         }}
       />
       <Tabs.Screen
-        name="search"
+        name="booking"
         options={{
-          title: 'Search',
-        }}
-      />
-      <Tabs.Screen
-        name="cart"
-        options={{
-          title: 'Cart',
+          title: t('tabs.booking'),
         }}
       />
       <Tabs.Screen
         name="orders"
         options={{
-          title: 'Orders',
-        }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: 'Profile',
+          title: t('tabs.orders'),
         }}
       />
     </Tabs>

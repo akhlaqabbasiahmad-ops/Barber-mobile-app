@@ -1,46 +1,46 @@
 import { COLORS as LIGHT_COLORS } from './theme';
 
-// Dark mode color palette
+// Dark mode color palette - Barber Shop Dark Theme
 export const DARK_COLORS = {
-  // Primary colors - Vibrant Food Orange/Red (same as light)
-  primary: '#FF6B4A',
-  primaryLight: '#FF9068',
-  primaryDark: '#E54A2E',
-  primarySoft: '#2D1B1A',
+  // Primary colors - Classic Barber Shop Black/Gold (same as light)
+  primary: '#1A1A1A',
+  primaryLight: '#2D2D2D',
+  primaryDark: '#0A0A0A',
+  primarySoft: '#2D2D2D',
   
-  // Secondary colors - Fresh Green (same as light)
-  secondary: '#22C55E',
-  secondaryLight: '#4ADE80',
-  secondaryDark: '#16A34A',
-  secondarySoft: '#0F2A1A',
+  // Secondary colors - Gold/Amber accents (same as light)
+  secondary: '#D4AF37',
+  secondaryLight: '#E5C563',
+  secondaryDark: '#B8941F',
+  secondarySoft: '#3D3419',
   
-  // Accent colors - Golden Yellow (same as light)
-  accent: '#FBBF24',
-  accentLight: '#FDE047',
-  accentDark: '#F59E0B',
-  accentSoft: '#2A2410',
+  // Accent colors - Rich burgundy/red (same as light)
+  accent: '#8B1A1A',
+  accentLight: '#A52A2A',
+  accentDark: '#6B1515',
+  accentSoft: '#2A1A1A',
   
-  // Tertiary colors - Deep Purple (same as light)
-  tertiary: '#8B5CF6',
-  tertiaryLight: '#A78BFA',
-  tertiaryDark: '#7C3AED',
-  tertiarySoft: '#1F1A2A',
+  // Tertiary colors - Steel blue (same as light)
+  tertiary: '#4A5568',
+  tertiaryLight: '#718096',
+  tertiaryDark: '#2D3748',
+  tertiarySoft: '#1A1F2A',
   
   // Neutral colors - Dark theme grays
   white: '#FFFFFF',
-  black: '#0F172A',
+  black: '#0A0A0A',
   gray: {
-    25: '#0F172A',
-    50: '#1E293B',
-    100: '#334155',
-    200: '#475569',
-    300: '#64748B',
-    400: '#94A3B8',
-    500: '#CBD5E1',
-    600: '#E2E8F0',
-    700: '#F1F5F9',
-    800: '#F8FAFC',
-    900: '#FCFCFD',
+    25: '#0A0A0A',
+    50: '#171717',
+    100: '#262626',
+    200: '#404040',
+    300: '#525252',
+    400: '#737373',
+    500: '#A3A3A3',
+    600: '#D4D4D4',
+    700: '#E5E5E5',
+    800: '#F5F5F5',
+    900: '#FAFAFA',
   },
   
   // Status colors - Dark theme variants
@@ -48,8 +48,8 @@ export const DARK_COLORS = {
   successLight: '#34D399',
   successSoft: '#0F2A1A',
   
-  error: '#EF4444',
-  errorLight: '#F87171',
+  error: '#DC2626',
+  errorLight: '#EF4444',
   errorSoft: '#2A1A1A',
   
   warning: '#F59E0B',
@@ -61,70 +61,71 @@ export const DARK_COLORS = {
   infoSoft: '#1A1F2A',
   
   // Background colors - Dark theme
-  background: '#0F172A',
-  backgroundSecondary: '#1E293B',
-  surface: '#1E293B',
-  surfaceSecondary: '#334155',
-  card: '#1E293B',
+  background: '#0A0A0A',
+  backgroundSecondary: '#171717',
+  surface: '#171717',
+  surfaceSecondary: '#262626',
+  card: '#1A1A1A',
   
   // Text colors - Dark theme
   text: {
-    primary: '#F8FAFC',
-    secondary: '#CBD5E1',
-    tertiary: '#94A3B8',
-    disabled: '#64748B',
-    hint: '#475569',
-    inverse: '#0F172A',
+    primary: '#FAFAFA',
+    secondary: '#D4D4D4',
+    tertiary: '#A3A3A3',
+    disabled: '#737373',
+    hint: '#525252',
+    inverse: '#0A0A0A',
   },
   
   // Border colors - Dark theme
-  border: '#334155',
-  borderLight: '#475569',
-  divider: '#64748B',
+  border: '#262626',
+  borderLight: '#404040',
+  divider: '#525252',
   
   // Shadow colors - Dark theme
-  shadow: 'rgba(0, 0, 0, 0.3)',
-  shadowLight: 'rgba(0, 0, 0, 0.2)',
-  shadowMedium: 'rgba(0, 0, 0, 0.4)',
-  shadowDark: 'rgba(0, 0, 0, 0.6)',
+  shadow: 'rgba(0, 0, 0, 0.4)',
+  shadowLight: 'rgba(0, 0, 0, 0.3)',
+  shadowMedium: 'rgba(0, 0, 0, 0.5)',
+  shadowDark: 'rgba(0, 0, 0, 0.7)',
   
   // Overlay colors - Dark theme
-  overlay: 'rgba(0, 0, 0, 0.7)',
-  overlayLight: 'rgba(0, 0, 0, 0.5)',
+  overlay: 'rgba(0, 0, 0, 0.8)',
+  overlayLight: 'rgba(0, 0, 0, 0.6)',
   overlayDark: 'rgba(0, 0, 0, 0.9)',
   
   // Rating colors (same as light)
-  rating: '#FBBF24',
-  ratingStar: '#F59E0B',
+  rating: '#D4AF37',
+  ratingStar: '#B8941F',
   
-  // Delivery status colors (same as light)
-  preparing: '#F59E0B',
-  onTheWay: '#3B82F6',
-  delivered: '#10B981',
-  cancelled: '#EF4444',
+  // Appointment status colors (same as light)
+  pending: '#F59E0B',
+  confirmed: '#3B82F6',
+  inProgress: '#8B5CF6',
+  completed: '#10B981',
+  cancelled: '#DC2626',
   
   // Gradient colors - Dark theme variants
   gradient: {
-    primary: ['#FF6B4A', '#E54A2E'],
-    secondary: ['#22C55E', '#16A34A'],
-    accent: ['#FBBF24', '#F59E0B'],
-    warm: ['#FF6B4A', '#FBBF24'],
-    cool: ['#3B82F6', '#8B5CF6'],
-    fresh: ['#22C55E', '#10B981'],
-    dark: ['#1E293B', '#0F172A'],
-    surface: ['#334155', '#1E293B'],
+    primary: ['#1A1A1A', '#0A0A0A'],
+    secondary: ['#D4AF37', '#B8941F'],
+    accent: ['#8B1A1A', '#6B1515'],
+    classic: ['#1A1A1A', '#D4AF37'],
+    elegant: ['#2D2D2D', '#1A1A1A'],
+    warm: ['#D4AF37', '#8B1A1A'],
+    dark: ['#171717', '#0A0A0A'],
+    surface: ['#262626', '#171717'],
   },
   
-  // Food category colors (same as light)
+  // Service category colors (same as light)
   categories: {
-    pizza: '#FF6B4A',
-    burger: '#F59E0B',
-    sushi: '#22C55E',
-    dessert: '#8B5CF6',
-    drinks: '#3B82F6',
-    salad: '#10B981',
-    indian: '#EF4444',
-    chinese: '#F59E0B',
+    haircut: '#1A1A1A',
+    beard: '#4A5568',
+    styling: '#D4AF37',
+    shave: '#8B1A1A',
+    coloring: '#DC2626',
+    facial: '#10B981',
+    treatment: '#3B82F6',
+    package: '#8B5CF6',
   },
 };
 

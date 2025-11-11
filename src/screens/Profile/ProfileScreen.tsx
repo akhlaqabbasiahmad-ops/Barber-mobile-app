@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import {
     Alert,
+    Image,
     SafeAreaView,
     ScrollView,
     StyleSheet,
@@ -10,7 +11,6 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
-import ActionCard from '../../components/common/ActionCard';
 import CustomButton from '../../components/common/CustomButton';
 import EmptyState from '../../components/common/EmptyState';
 import ScreenHeader from '../../components/common/ScreenHeader';
@@ -36,102 +36,7 @@ const ProfileScreen: React.FC = () => {
     );
   };
 
-  // Base profile actions available to all users
-  const baseProfileActions = [
-    {
-      icon: 'person-outline' as keyof typeof Ionicons.glyphMap,
-      title: 'Edit Profile',
-      description: 'Update your personal information',
-      onPress: () => router.push('/edit-profile'),
-      color: COLORS.primary,
-    },
-    {
-      icon: 'location-outline' as keyof typeof Ionicons.glyphMap,
-      title: 'Delivery Addresses',
-      description: 'Manage your delivery locations',
-      onPress: () => router.push('/addresses'),
-      color: COLORS.secondary,
-    },
-    {
-      icon: 'card-outline' as keyof typeof Ionicons.glyphMap,
-      title: 'Payment Methods',
-      description: 'Manage cards and payment options',
-      onPress: () => router.push('/payment-methods'),
-      color: COLORS.accent,
-    },
-    {
-      icon: 'heart-outline' as keyof typeof Ionicons.glyphMap,
-      title: 'Favorite Foods',
-      description: 'View your liked items',
-      onPress: () => router.push('/favorites'),
-      color: COLORS.error,
-    },
-    {
-      icon: 'receipt-outline' as keyof typeof Ionicons.glyphMap,
-      title: 'Order History',
-      description: 'View your past orders',
-      onPress: () => router.push('/(tabs)/orders'),
-      color: COLORS.tertiary,
-    },
-    {
-      icon: 'restaurant-outline' as keyof typeof Ionicons.glyphMap,
-      title: "Today's Meal",
-      description: 'Get a personalized meal suggestion for today',
-      onPress: () => router.push('/today-meal'),
-      color: COLORS.primary,
-    },
-    {
-      icon: 'notifications-outline' as keyof typeof Ionicons.glyphMap,
-      title: 'Notifications',
-      description: 'Manage notification preferences',
-      onPress: () => router.push('/notifications'),
-      color: COLORS.info,
-    },
-    {
-      icon: 'help-circle-outline' as keyof typeof Ionicons.glyphMap,
-      title: 'Help & Support',
-      description: 'Get help and contact support',
-      onPress: () => router.push('/help'),
-      color: COLORS.warning,
-    },
-    {
-      icon: 'settings-outline' as keyof typeof Ionicons.glyphMap,
-      title: 'Settings',
-      description: 'App preferences and configuration',
-      onPress: () => router.push('/settings'),
-      color: COLORS.gray?.[600],
-    },
-  ];
-
-  // Admin-only actions
-  const adminActions = [
-    {
-      icon: 'restaurant-outline' as keyof typeof Ionicons.glyphMap,
-      title: 'Manage Food Items',
-      description: 'Add, edit, and delete food items',
-      onPress: () => router.push('/admin-home'),
-      color: '#FF6B35', // Orange color for admin
-    },
-    {
-      icon: 'add-circle-outline' as keyof typeof Ionicons.glyphMap,
-      title: 'Add Food Item',
-      description: 'Create new food items for the menu',
-      onPress: () => router.push('/add-food'),
-      color: '#4CAF50', // Green color for add
-    },
-    {
-      icon: 'list-outline' as keyof typeof Ionicons.glyphMap,
-      title: 'Add Category',
-      description: 'Create new food categories',
-      onPress: () => router.push('/add-category'),
-      color: '#2196F3', // Blue color for category
-    },
-  ];
-
-  // Combine actions based on user role
-  const profileActions = user?.role === 'admin' 
-    ? [...baseProfileActions, ...adminActions]
-    : baseProfileActions;
+  const isAdmin = user?.role === 'admin';
 
   if (!isAuthenticated) {
     return (
@@ -143,10 +48,19 @@ const ProfileScreen: React.FC = () => {
           subtitle="Access your profile"
           description="Sign in to view and manage your profile, orders, and preferences."
           action={
-            <CustomButton
-              title="Sign In"
-              onPress={() => router.push('/login')}
-            />
+            <View style={styles.authButtons}>
+              <CustomButton
+                title="Sign In"
+                onPress={() => router.push('/login')}
+                variant="primary"
+              />
+              <CustomButton
+                title="Sign Up"
+                onPress={() => router.push('/signup')}
+                variant="outline"
+                style={styles.signUpButton}
+              />
+            </View>
           }
         />
       </SafeAreaView>
@@ -165,7 +79,11 @@ const ProfileScreen: React.FC = () => {
         <View style={styles.profileInfo}>
           <View style={styles.avatarContainer}>
             <View style={styles.avatarBackground}>
-              <Ionicons name="person" size={40} color={COLORS.white} />
+              {user?.avatar ? (
+                <Image source={{ uri: user.avatar }} style={styles.avatarImage} />
+              ) : (
+                <Ionicons name="person" size={40} color={COLORS.white} />
+              )}
             </View>
           </View>
           <Text style={styles.name}>{user?.name || 'Guest User'}</Text>
@@ -173,7 +91,7 @@ const ProfileScreen: React.FC = () => {
           {user?.phone && (
             <Text style={styles.phone}>{user.phone}</Text>
           )}
-          {user?.role === 'admin' && (
+          {isAdmin && (
             <View style={styles.adminBadge}>
               <Ionicons name="shield-checkmark" size={16} color={COLORS.white} />
               <Text style={styles.adminText}>Admin</Text>
@@ -181,19 +99,19 @@ const ProfileScreen: React.FC = () => {
           )}
         </View>
 
-        {/* Profile Actions */}
-        <View style={styles.menuSection}>
-          {profileActions.map((action, index) => (
-            <ActionCard
-              key={index}
-              icon={action.icon}
-              title={action.title}
-              description={action.description}
-              onPress={action.onPress}
-              color={action.color}
-            />
-          ))}
-        </View>
+        {/* Admin: View Appointments Button */}
+        {isAdmin && (
+          <View style={styles.adminSection}>
+            <TouchableOpacity
+              style={styles.viewAppointmentsButton}
+              onPress={() => router.push('/admin-bookings')}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="calendar-outline" size={24} color={COLORS.white} />
+              <Text style={styles.viewAppointmentsText}>View Appointments</Text>
+            </TouchableOpacity>
+          </View>
+        )}
 
         {/* Logout Button */}
         <View style={styles.logoutSection}>
@@ -296,10 +214,37 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: COLORS.white,
   },
-  menuSection: {
+  avatarImage: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+  },
+  adminSection: {
     paddingHorizontal: 20,
-    gap: 16,
     marginBottom: 20,
+  },
+  viewAppointmentsButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 18,
+    paddingHorizontal: 24,
+    borderRadius: 16,
+    backgroundColor: COLORS.primary,
+    gap: 12,
+    shadowColor: COLORS.primary,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  viewAppointmentsText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: COLORS.white,
   },
   logoutSection: {
     paddingHorizontal: 20,
@@ -332,6 +277,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: COLORS.error,
+  },
+  authButtons: {
+    width: '100%',
+    gap: 12,
+  },
+  signUpButton: {
+    marginTop: 0,
   },
 });
 

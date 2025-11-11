@@ -1,8 +1,8 @@
-# Welcome to your Expo app 👋
+# Burber Shop App - Frontend
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A modern React Native mobile application built with Expo for booking barber shop appointments and services.
 
-## Get started
+## 🚀 Quick Start
 
 1. Install dependencies
 
@@ -16,35 +16,112 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+In the output, you'll find options to open the app in a:
 
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)
 - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
 - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
 - [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 📱 Features
 
-## Get a fresh project
+- 🎨 Modern UI/UX design
+- 💇 Browse barber services and shops
+- 📅 Book appointments
+- 🛒 Shopping cart for multiple services
+- 👤 User authentication and profiles
+- 📍 Location-based barber shop search
+- ⭐ Ratings and reviews
+- 🔔 Push notifications
+- 🌙 Dark mode support
 
-When you're ready, run:
+## 🛠️ Tech Stack
 
-```bash
-npm run reset-project
+- **React Native** - Mobile framework
+- **Expo** - Development platform
+- **TypeScript** - Type safety
+- **Redux Toolkit** - State management
+- **Expo Router** - File-based routing
+- **React Navigation** - Navigation
+- **Expo Linear Gradient** - Beautiful gradients
+- **Ionicons** - Icon library
+
+## 📁 Project Structure
+
+```
+app/
+├── (tabs)/          # Tab navigation screens
+│   ├── index.tsx    # Home screen
+│   ├── search.tsx   # Search screen
+│   ├── cart.tsx     # Cart screen
+│   ├── appointments.tsx  # Appointments screen
+│   └── profile.tsx  # Profile screen
+└── ...
+
+src/
+├── components/      # Reusable components
+│   ├── Service/     # Service-related components
+│   ├── common/      # Common components
+│   └── ...
+├── screens/         # Screen components
+├── services/        # API services
+├── store/          # Redux store
+├── types/          # TypeScript types
+└── constants/      # Constants and themes
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🎨 Design System
 
-## Learn more
+The app uses a modern design system with:
+- Consistent spacing and typography
+- Dark mode support
+- Smooth animations
+- Gradient backgrounds
+- Card-based layouts
 
-To learn more about developing your project with Expo, look at the following resources:
+## 🔧 Configuration
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
+Update the API base URL in `src/services/apiService.ts`:
+
+```typescript
+const API_BASE_URL = 'http://your-api-url:3000/api/v1';
+```
+
+## 📦 Building
+
+### Android APK
+
+```bash
+npm run build:apk
+```
+
+### Production Build
+
+```bash
+npm run build:apk:production
+```
+
+## 🧪 Development
+
+### Linting
+
+```bash
+npm run lint
+```
+
+## 📝 Learn More
+
+- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our guides.
 - [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
 
-## Join the community
+## 🤝 Contributing
 
-Join our community of developers creating universal apps.
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 📄 License
+
+This project is licensed under the MIT License.

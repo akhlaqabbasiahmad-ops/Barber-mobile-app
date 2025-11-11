@@ -39,7 +39,7 @@ export const loginUser = createAsyncThunk(
 
 export const registerUser = createAsyncThunk(
   'auth/register',
-  async (userData: { name: string; email: string; password: string; phone?: string }, { rejectWithValue }) => {
+  async (userData: { name: string; email: string; password: string; phone?: string; avatar?: string }, { rejectWithValue }) => {
     try {
       const response = await authService.register(userData);
       if (response.success) {

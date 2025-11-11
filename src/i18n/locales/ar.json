@@ -1,0 +1,148 @@
+{
+  "common": {
+    "welcome": "مرحباً",
+    "goodMorning": "صباح الخير!",
+    "goodAfternoon": "مساء الخير!",
+    "goodEvening": "مساء الخير!",
+    "search": "ابحث عن الخدمات...",
+    "seeAll": "عرض الكل",
+    "getDirections": "احصل على الاتجاهات",
+    "open": "مفتوح",
+    "closed": "مغلق",
+    "noResults": "لم يتم العثور على نتائج",
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "tryAgain": "حاول مرة أخرى",
+    "done": "تم"
+  },
+  "home": {
+    "title": "احجز أسلوبك المثالي اليوم",
+    "serviceCategories": "فئات الخدمات",
+    "featuredServices": "الخدمات المميزة",
+    "nearbyBranches": "الفروع القريبة",
+    "noServices": "لا توجد خدمات متاحة",
+    "noBranches": "لم يتم العثور على فروع",
+    "noCategories": "لم يتم العثور على فئات"
+  },
+  "categories": {
+    "haircut": "قص الشعر",
+    "beard": "حلاقة اللحية",
+    "styling": "تصفيف",
+    "coloring": "صبغ",
+    "shave": "حلاقة",
+    "facial": "عناية بالوجه",
+    "massage": "تدليك",
+    "kidsCut": "قص أطفال"
+  },
+  "services": {
+    "addToCart": "أضف إلى السلة",
+    "book": "احجز",
+    "duration": "{{minutes}} دقيقة",
+    "unavailable": "غير متاح",
+    "reviews": "{{count}} تقييم",
+    "review": "{{count}} تقييم",
+    "names": {
+      "classicHaircut": "قص كلاسيكي",
+      "beardTrim": "تشذيب اللحية",
+      "hairStyling": "تصفيف الشعر",
+      "premiumHaircut": "قص مميز",
+      "fadeCut": "قص فاد",
+      "beardStyling": "تصفيف اللحية",
+      "hotTowelShave": "حلاقة بمنشفة ساخنة",
+      "hairColoring": "صبغ الشعر",
+      "kidsHaircut": "قص أطفال",
+      "fullService": "خدمة كاملة"
+    },
+    "descriptions": {
+      "classicHaircut": "قص احترافي مع تقنيات تصفيف حديثة",
+      "beardTrim": "تشذيب وتشكيل اللحية بدقة",
+      "hairStyling": "تصفيف وتشطيب احترافي للشعر",
+      "premiumHaircut": "قص مميز بمنتجات مميزة وعناية احترافية",
+      "fadeCut": "قص فاد احترافي مع مزج دقيق",
+      "beardStyling": "تصفيف وتجميل اللحية بمنتجات مميزة",
+      "hotTowelShave": "حلاقة تقليدية بمنشفة ساخنة وشفرة مستقيمة",
+      "hairColoring": "صبغ وتسليط احترافي للشعر",
+      "kidsHaircut": "قص متخصص للأطفال بطريقة لطيفة",
+      "fullService": "خدمة تجميل كاملة تشمل القص وتشذيب اللحية والتصفيف"
+    }
+  },
+  "branches": {
+    "distance": "{{distance}} كم",
+    "serviceTime": "{{time}}",
+    "viewLocation": "عرض الموقع",
+    "addressNotAvailable": "العنوان غير متاح",
+    "averageServiceTime": "{{time}}",
+    "noBranchesFound": "لم يتم العثور على فروع قريبة",
+    "names": {
+      "eliteBarbers": "إليت للحلاقة",
+      "classicCuts": "كلاسيك كتس للحلاقة",
+      "modernGentleman": "الرجل العصري",
+      "premiumStyle": "بريميوم ستايل للحلاقة",
+      "urbanBarbers": "أوربان للحلاقة"
+    },
+    "taglines": {
+      "eliteBarbers": "خدمات حلاقة متميزة مع مصففي شعر ذوي خبرة",
+      "classicCuts": "قصات تقليدية بأسلوب عصري",
+      "modernGentleman": "حيث يلتقي الأناقة والذوق الرفيع",
+      "premiumStyle": "مظهرك المثالي، التزامنا",
+      "urbanBarbers": "قصات عصرية للرجل العصري"
+    }
+  },
+  "search": {
+    "placeholder": "ابحث عن الخدمات، صالونات الحلاقة...",
+    "noResults": "لم يتم العثور على نتائج",
+    "tryDifferent": "جرب مصطلح بحث مختلف"
+  },
+  "tabs": {
+    "home": "الرئيسية",
+    "search": "بحث",
+    "cart": "السلة",
+    "orders": "المواعيد",
+    "profile": "الملف الشخصي",
+    "booking": "الحجز"
+  },
+  "booking": {
+    "title": "حجز موعد",
+    "subtitle": "املأ بياناتك لحجز موعد",
+    "selectedServices": "الخدمات المحددة",
+    "name": "الاسم",
+    "namePlaceholder": "أدخل اسمك الكامل",
+    "phone": "رقم الهاتف",
+    "phonePlaceholder": "أدخل رقم هاتفك",
+    "date": "التاريخ",
+    "datePlaceholder": "YYYY-MM-DD (مثال: 2024-12-25)",
+    "dateFormat": "التنسيق: YYYY-MM-DD",
+    "time": "الوقت",
+    "timePlaceholder": "HH:MM (مثال: 14:30)",
+    "timeFormat": "التنسيق: HH:MM (تنسيق 24 ساعة)",
+    "bookButton": "حجز الموعد",
+    "booking": "جاري الحجز...",
+    "errors": {
+      "nameRequired": "الرجاء إدخال الاسم",
+      "phoneRequired": "الرجاء إدخال رقم الهاتف",
+      "dateRequired": "الرجاء اختيار التاريخ",
+      "timeRequired": "الرجاء اختيار الوقت",
+      "dateFormat": "الرجاء إدخال التاريخ بالتنسيق YYYY-MM-DD",
+      "timeFormat": "الرجاء إدخال الوقت بالتنسيق HH:MM (24 ساعة)",
+      "serviceRequired": "الرجاء اختيار خدمة للحجز"
+    },
+    "success": {
+      "title": "نجح",
+      "message": "تم حجز الموعد بنجاح!"
+    },
+    "error": {
+      "title": "خطأ",
+      "message": "فشل حجز الموعد. الرجاء المحاولة مرة أخرى."
+    },
+    "status": {
+      "pending": "قيد الانتظار",
+      "confirmed": "مؤكد",
+      "cancelled": "ملغي",
+      "completed": "مكتمل"
+    },
+    "orderId": "الحجز",
+    "noBookings": "لا توجد حجوزات بعد",
+    "noBookingsDescription": "لم تقم بأي حجوزات بعد. احجز موعدك الأول لرؤيته هنا."
+  }
+}
+

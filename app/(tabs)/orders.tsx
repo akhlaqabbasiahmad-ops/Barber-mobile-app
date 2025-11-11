@@ -1,6 +1,6 @@
 import React from 'react';
-import OrderHistoryScreen from '../../src/screens/Orders/OrderHistoryScreen';
+import BookingsListScreen from '../../src/screens/Bookings/BookingsListScreen';
 
 export default function Orders() {
-  return <OrderHistoryScreen />;
+  return <BookingsListScreen />;
 }

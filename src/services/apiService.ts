@@ -1,6 +1,6 @@
-import { ApiResponse, MealSuggestion } from '../types';
+import { ApiResponse } from '../types';
 
-const API_BASE_URL = 'http://16.170.206.245:3000/api/v1';
+const API_BASE_URL = 'http://asentyx.com:3000/api/v1';
 
 class ApiService {
   private baseURL: string;
@@ -54,7 +54,7 @@ class ApiService {
       clearTimeout(timeoutId);
       
       // Check if this is an optional endpoint that may not exist (404 is OK)
-      const isOptionalEndpoint = (url.includes('/restaurants') || url.includes('/addresses')) && response.status === 404;
+      const isOptionalEndpoint = (url.includes('/barbershops') || url.includes('/addresses')) && response.status === 404;
       
       if (!response.ok) {
         let errorMessage = `HTTP error! status: ${response.status}`;
@@ -127,8 +127,9 @@ class ApiService {
     email: string;
     phone: string;
     password: string;
+    avatar?: string;
   }): Promise<ApiResponse<any>> {
-    return this.request('/users', {
+    return this.request('/auth/register', {
       method: 'POST',
       body: JSON.stringify(userData),
     });
@@ -201,16 +202,14 @@ class ApiService {
     });
   }
 
-  // Food endpoints
-  async getFoodItems(params?: {
+  // Service endpoints
+  async getServices(params?: {
     query?: string;
     category?: string;
     page?: number;
     limit?: number;
     minPrice?: number;
     maxPrice?: number;
-    isVegetarian?: boolean;
-    isVegan?: boolean;
     featured?: boolean;
     popular?: boolean;
   }): Promise<ApiResponse<{
@@ -230,34 +229,34 @@ class ApiService {
     }
 
     const queryString = searchParams.toString();
-    const endpoint = `/food${queryString ? `?${queryString}` : ''}`;
+    const endpoint = `/services${queryString ? `?${queryString}` : ''}`;
     
     return this.request(endpoint);
   }
 
-  async getFoodItemById(id: string): Promise<ApiResponse<any>> {
-    return this.request(`/food/${id}`);
+  async getServiceById(id: string): Promise<ApiResponse<any>> {
+    return this.request(`/services/${id}`);
   }
 
   async getCategories(): Promise<ApiResponse<any[]>> {
-    return this.request('/food/categories');
+    return this.request('/services/categories');
   }
 
-  async getFeaturedItems(limit: number = 6): Promise<ApiResponse<any[]>> {
-    return this.request(`/food/featured?limit=${limit}`);
+  async getFeaturedServices(limit: number = 6): Promise<ApiResponse<any[]>> {
+    return this.request(`/services/featured?limit=${limit}`);
   }
 
-  async getPopularItems(limit: number = 6): Promise<ApiResponse<any[]>> {
-    return this.request(`/food/popular?limit=${limit}`);
+  async getPopularServices(limit: number = 6): Promise<ApiResponse<any[]>> {
+    return this.request(`/services/popular?limit=${limit}`);
   }
 
-  // Restaurant endpoints
-  async getRestaurants(params?: {
+  // Barber Shop endpoints
+  async getBarberShops(params?: {
     page?: number;
     limit?: number;
     category?: string;
   }): Promise<ApiResponse<{
-    restaurants: any[];
+    items: any[];
     total: number;
     page: number;
     totalPages: number;
@@ -273,24 +272,26 @@ class ApiService {
     }
 
     const queryString = searchParams.toString();
-    const endpoint = `/restaurants${queryString ? `?${queryString}` : ''}`;
+    const endpoint = `/barbershops${queryString ? `?${queryString}` : ''}`;
     
     return this.request(endpoint);
   }
 
-  async getRestaurantById(id: string): Promise<ApiResponse<any>> {
-    return this.request(`/restaurants/${id}`);
+  async getBarberShopById(id: string): Promise<ApiResponse<any>> {
+    return this.request(`/barbershops/${id}`);
   }
 
-  // Order endpoints
-  async createOrder(orderData: {
-    restaurantId: string;
-    items: {
-      foodItemId: string;
-      quantity: number;
+  // Appointment endpoints
+  async createAppointment(appointmentData: {
+    barberShopId: string;
+    barberId?: string;
+    services: {
+      serviceId: string;
       specialInstructions?: string;
     }[];
-    deliveryAddress: {
+    appointmentDate: string;
+    appointmentTime: string;
+    customerAddress: {
       title: string;
       address: string;
       latitude: number;
@@ -299,18 +300,18 @@ class ApiService {
     paymentMethod: string;
     specialInstructions?: string;
   }): Promise<ApiResponse<any>> {
-    return this.request('/orders', {
+    return this.request('/appointments', {
       method: 'POST',
-      body: JSON.stringify(orderData),
+      body: JSON.stringify(appointmentData),
     });
   }
 
-  async getOrders(params?: {
+  async getAppointments(params?: {
     page?: number;
     limit?: number;
     status?: string;
   }): Promise<ApiResponse<{
-    orders: any[];
+    items: any[];
     total: number;
     page: number;
     totalPages: number;
@@ -326,16 +327,76 @@ class ApiService {
     }
 
     const queryString = searchParams.toString();
-    const endpoint = `/orders${queryString ? `?${queryString}` : ''}`;
+    const endpoint = `/appointments${queryString ? `?${queryString}` : ''}`;
     
     return this.request(endpoint);
   }
 
-  async getOrderById(id: string): Promise<ApiResponse<any>> {
-    return this.request(`/orders/${id}`);
+  async getAppointmentById(id: string): Promise<ApiResponse<any>> {
+    return this.request(`/appointments/${id}`);
   }
 
-  // Admin endpoints for adding food and categories
+  // Book appointment API endpoint
+  async bookAppointmentapi(bookingData: {
+    name: string;
+    phone: string;
+    date: string;
+    time: string;
+    services: Array<{
+      serviceId: string;
+      serviceName: string;
+    }>;
+  }): Promise<ApiResponse<any>> {
+    return this.request('/bookings', {
+      method: 'POST',
+      body: JSON.stringify(bookingData),
+    });
+  }
+
+  // Get all bookings (for admin)
+  async getBookings(params?: {
+    page?: number;
+    limit?: number;
+    status?: string;
+  }): Promise<ApiResponse<{
+    bookings: any[];
+    total: number;
+    page: number;
+    totalPages: number;
+  }>> {
+    const searchParams = new URLSearchParams();
+    
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          searchParams.append(key, String(value));
+        }
+      });
+    }
+
+    const queryString = searchParams.toString();
+    const endpoint = `/bookings${queryString ? `?${queryString}` : ''}`;
+    
+    return this.request(endpoint);
+  }
+
+  // Update booking (for admin) - PATCH method
+  async updateBookingStatus(
+    bookingId: string,
+    updateData: {
+      date?: string;
+      time?: string;
+      status?: string;
+      notes?: string;
+    }
+  ): Promise<ApiResponse<any>> {
+    return this.request(`/bookings/${bookingId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(updateData),
+    });
+  }
+
+  // Admin endpoints for adding services and categories
   async createCategory(categoryData: {
     name: string;
     description?: string;
@@ -347,64 +408,22 @@ class ApiService {
     });
   }
 
-  async createFoodItem(foodData: {
+  async createService(serviceData: {
     name: string;
     description: string;
     price: number;
     originalPrice?: number;
     image: string;
-    category: string; // Category name (API doesn't accept categoryId)
-    restaurantId: string;
-    restaurantName: string;
-    ingredients: string[];
-    allergens?: string[];
-    isVegetarian?: boolean;
-    isVegan?: boolean;
-    isSpicy?: boolean;
-    preparationTime: number;
-    calories?: number;
+    category: string;
+    barberShopId: string;
+    barberShopName: string;
+    duration: number;
     isFeatured?: boolean;
     isPopular?: boolean;
   }): Promise<ApiResponse<any>> {
-    return this.request('/admin/food', {
+    return this.request('/admin/services', {
       method: 'POST',
-      body: JSON.stringify(foodData),
-    });
-  }
-
-  // Get meal suggestion
-  async getMealSuggestion(): Promise<ApiResponse<MealSuggestion>> {
-    return this.request<MealSuggestion>('/meal-suggestions/suggest', {
-      method: 'GET',
-    });
-  }
-
-  // Get today's meal suggestion with preferences
-  async getTodayMealSuggestion(params?: {
-    dietaryRestrictions?: string[];
-    favoriteCategories?: string[];
-    maxPrice?: number;
-  }): Promise<ApiResponse<MealSuggestion>> {
-    // Build query string manually for React Native compatibility
-    const queryParts: string[] = [];
-    
-    if (params?.dietaryRestrictions && params.dietaryRestrictions.length > 0) {
-      queryParts.push(`dietaryRestrictions=${encodeURIComponent(params.dietaryRestrictions.join(','))}`);
-    }
-    
-    if (params?.favoriteCategories && params.favoriteCategories.length > 0) {
-      queryParts.push(`favoriteCategories=${encodeURIComponent(params.favoriteCategories.join(','))}`);
-    }
-    
-    if (params?.maxPrice !== undefined) {
-      queryParts.push(`maxPrice=${params.maxPrice}`);
-    }
-
-    const queryString = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
-    const url = `/meal-suggestions/today${queryString}`;
-
-    return this.request<MealSuggestion>(url, {
-      method: 'GET',
+      body: JSON.stringify(serviceData),
     });
   }
 

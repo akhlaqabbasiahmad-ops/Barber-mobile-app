@@ -18,27 +18,45 @@ export interface Address {
   isDefault: boolean;
 }
 
-// Food and Restaurant types
-export interface Restaurant {
+// Barber Shop types
+export interface BarberShop {
   id: string;
   name: string;
   description: string;
   image: string;
   rating: number;
   reviews: number;
-  deliveryTime: string;
-  deliveryFee: number;
-  minimumOrder: number;
+  averageServiceTime: string;
+  openingHours: OpeningHours;
+  address: ShopAddress;
+  phone: string;
+  email: string;
   categories: string[];
   isOpen: boolean;
   distance: number;
-  coordinates: {
-    latitude: number;
-    longitude: number;
-  };
 }
 
-export interface FoodItem {
+export interface OpeningHours {
+  monday: string;
+  tuesday: string;
+  wednesday: string;
+  thursday: string;
+  friday: string;
+  saturday: string;
+  sunday: string;
+}
+
+export interface ShopAddress {
+  street: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  latitude: number;
+  longitude: number;
+}
+
+// Service types
+export interface Service {
   id: string;
   name: string;
   description: string;
@@ -48,15 +66,10 @@ export interface FoodItem {
   rating: number;
   reviews: number;
   category: string;
-  restaurantId: string;
-  restaurantName: string;
-  ingredients: string[];
-  allergens: string[];
-  isVegetarian: boolean;
-  isVegan: boolean;
-  isSpicy: boolean;
-  preparationTime: number;
-  calories?: number;
+  barberShopId: string;
+  barberShopName: string;
+  duration: number; // Duration in minutes
+  isAvailable: boolean;
 }
 
 export interface Category {
@@ -67,39 +80,53 @@ export interface Category {
 }
 
 // Cart types
-export interface CartItem extends FoodItem {
+export interface CartItem extends Service {
   quantity: number;
+  totalPrice: number;
+  specialInstructions?: string;
+  appointmentDate?: string;
+  appointmentTime?: string;
+}
+
+// Appointment types
+export interface Appointment {
+  id: string;
+  userId: string;
+  barberShopId: string;
+  barberShopName: string;
+  barberId?: string;
+  barberName?: string;
+  services: AppointmentService[];
+  totalAmount: number;
+  tax: number;
+  grandTotal: number;
+  status: AppointmentStatus;
+  appointmentDate: Date;
+  appointmentTime: string;
+  duration: number;
+  customerAddress: Address;
+  paymentMethod: string;
+  specialInstructions?: string;
+}
+
+export interface AppointmentService {
+  id: string;
+  serviceId: string;
+  name: string;
+  image: string;
+  price: number;
+  duration: number;
   totalPrice: number;
   specialInstructions?: string;
 }
 
-// Order types
-export interface Order {
-  id: string;
-  userId: string;
-  restaurantId: string;
-  restaurantName: string;
-  items: CartItem[];
-  totalAmount: number;
-  deliveryFee: number;
-  tax: number;
-  grandTotal: number;
-  status: OrderStatus;
-  orderDate: Date;
-  estimatedDeliveryTime: Date;
-  deliveryAddress: Address;
-  paymentMethod: string;
-  trackingId?: string;
-}
-
-export type OrderStatus = 
+export type AppointmentStatus = 
   | 'pending' 
   | 'confirmed' 
-  | 'preparing' 
-  | 'ready' 
-  | 'on_the_way' 
-  | 'delivered' 
-  | 'cancelled';
+  | 'in_progress' 
+  | 'completed' 
+  | 'cancelled'
+  | 'no_show';
 
 // Navigation types
 export type RootStackParamList = {
@@ -110,14 +137,14 @@ export type RootStackParamList = {
   Signup: undefined;
   ForgotPassword: undefined;
   Main: undefined;
-  Restaurant: { restaurantId: string };
-  FoodDetail: { foodItem: FoodItem };
+  BarberShop: { barberShopId: string };
+  ServiceDetail: { service: Service };
   Cart: undefined;
-  Order: undefined;
+  Appointment: undefined;
   Checkout: undefined;
-  OrderTracking: { orderId: string };
+  AppointmentTracking: { appointmentId: string };
   Profile: undefined;
-  OrderHistory: undefined;
+  AppointmentHistory: undefined;
   EditProfile: undefined;
   AddAddress: undefined;
   Search: { query?: string };
@@ -129,7 +156,7 @@ export type MainTabParamList = {
   Home: undefined;
   Search: undefined;
   Cart: undefined;
-  Orders: undefined;
+  Appointments: undefined;
   Profile: undefined;
 };
 
@@ -158,10 +185,8 @@ export interface FilterOptions {
     max: number;
   };
   rating: number;
-  deliveryTime: number;
-  isVegetarian?: boolean;
-  isVegan?: boolean;
-  sortBy: 'rating' | 'price_low' | 'price_high' | 'delivery_time' | 'popularity';
+  duration: number;
+  sortBy: 'rating' | 'price_low' | 'price_high' | 'duration' | 'popularity';
 }
 
 // Auth types
@@ -189,7 +214,6 @@ export interface CartState {
   items: CartItem[];
   total: number;
   itemCount: number;
-  deliveryFee: number;
   tax: number;
   grandTotal: number;
 }
@@ -203,10 +227,10 @@ export enum LoadingState {
 }
 
 // Component Props types
-export interface FoodCardProps {
-  item: FoodItem;
-  onPress: (item: FoodItem) => void;
-  onAddToCart?: (item: FoodItem) => void;
+export interface ServiceCardProps {
+  item: Service;
+  onPress: (item: Service) => void;
+  onAddToCart?: (item: Service) => void;
 }
 
 export interface CategoryCardProps {
@@ -248,15 +272,13 @@ export interface UseCartReturn {
   items: CartItem[];
   total: number;
   itemCount: number;
-  deliveryFee: number;
   tax: number;
   grandTotal: number;
-  addToCart: (item: FoodItem, quantity?: number, specialInstructions?: string) => void;
+  addToCart: (item: Service, quantity?: number, specialInstructions?: string) => void;
   updateQuantity: (itemId: string, quantity: number) => void;
   removeFromCart: (itemId: string) => void;
   clearCart: () => void;
   updateSpecialInstructions: (itemId: string, instructions: string) => void;
-  setDeliveryFee: (fee: number) => void;
 }
 
 // Redux types
@@ -266,55 +288,15 @@ export type RootState = {
 };
 
 // Screen types for navigation state
-export type Screen = 'welcome' | 'login' | 'signup' | 'home' | 'restaurant' | 'foodDetail' | 'cart' | 'profile';
+export type Screen = 'welcome' | 'login' | 'signup' | 'home' | 'barbershop' | 'serviceDetail' | 'cart' | 'profile';
 
 // Notification types
 export interface NotificationData {
   id: string;
   title: string;
   body: string;
-  type: 'order_update' | 'promotion' | 'general';
+  type: 'appointment_update' | 'promotion' | 'general';
   data?: any;
   timestamp: Date;
   isRead: boolean;
-}
-
-// Meal Suggestion types
-export interface MealSuggestion {
-  fromApp: {
-    meal: {
-      id: string;
-      name: string;
-      description: string;
-      category: string;
-      price: number;
-      restaurantName: string;
-      image: string;
-      rating: number;
-    };
-    reason: string;
-    nutritionalInfo: {
-      calories: number;
-      isVegetarian: boolean;
-      isVegan: boolean;
-      isSpicy: boolean;
-    };
-  };
-  culturalSuggestion: {
-    name: string;
-    description: string;
-    category: string;
-    reason: string;
-    culturalContext: string;
-    season: string;
-    weather: string;
-    estimatedPrice: number;
-    nutritionalInfo: {
-      calories: number;
-      isVegetarian: boolean;
-      isVegan: boolean;
-      isSpicy: boolean;
-    };
-    image: string;
-  };
 }

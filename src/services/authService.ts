@@ -12,6 +12,7 @@ interface RegisterData {
   email: string;
   password: string;
   phone?: string;
+  avatar?: string;
 }
 
 interface AuthResponse {
